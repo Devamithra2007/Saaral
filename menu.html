@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Menu</title>
+
+<style>
+body {
+    font-family: sans-serif;
+    background: #f5af0c;
+    text-align: center;
+}
+
+/* Category Heading */
+.category {
+    margin-top: 30px;
+}
+
+.category h2 {
+    background:rgb(50, 2, 2);
+    padding: 10px;
+    color: white;
+}
+
+/* Items */
+.item {
+    padding: 10px;
+    margin: 8px;
+    background: #ffffff;
+    cursor: pointer;
+    border-radius: 8px;
+    display: inline-block;
+    width: 150px;
+}
+
+.item:hover {
+    background:rgba(245, 245, 245, 0.507) ;
+}
+
+/* Popup */
+.popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px gray;
+    text-align: center;
+    z-index: 1000;
+}
+.popup img {
+    width: 550px;
+    border-radius: 10px;
+}
+</style>
+
+<script>
+function showItem(name, price, img){
+    document.getElementById("popup").style.display="block";
+    document.getElementById("itemName").innerText = name;
+    document.getElementById("itemPrice").innerText = "Price: ₹" + price;
+    document.getElementById("img").src = img;
+}
+
+function closePopup(){
+    document.getElementById("popup").style.display="none";
+}
+</script>
+
+</head>
+
+<body>
+
+<h1><b>MENU</b></h1>
+
+<!-- PUFF ITEMS -->
+<div class="category">
+<h2>Puff Items</h2>
+
+<div class="item" onclick="showItem('Chicken Puff', 40, 'https://cdn.uengage.io/uploads/7175/image-QZM78I-1711048210.jpg')">Chicken</div>
+<div class="item" onclick="showItem('Paneer Puff', 35, 'https://via.placeholder.com/200')">Paneer</div>
+<div class="item" onclick="showItem('Egg Puff', 30, 'https://via.placeholder.com/200')">Egg</div>
+<div class="item" onclick="showItem('Mushroom Puff', 35, 'https://via.placeholder.com/200')">Mushroom</div>
+<div class="item" onclick="showItem('Veg Puff', 25, 'https://via.placeholder.com/200')">Veg</div>
+<div class="item" onclick="showItem('Samosa', 20, 'https://via.placeholder.com/200')">Samosa</div>
+
+</div>
+
+<!-- ROLL ITEMS -->
+<div class="category">
+<h2>Roll Items</h2>
+
+<div class="item" onclick="showItem('Egg Roll', 50, 'https://via.placeholder.com/200')">Egg</div>
+<div class="item" onclick="showItem('Veg Roll', 45, 'https://via.placeholder.com/200')">Veg</div>
+<div class="item" onclick="showItem('Chicken Roll', 60, 'https://via.placeholder.com/200')">Chicken</div>
+
+</div>
+
+<!-- COOKIES -->
+<div class="category">
+<h2>Cookies</h2>
+
+<div class="item" onclick="showItem('Boost', 20, 'https://via.placeholder.com/200')">Boost</div>
+<div class="item" onclick="showItem('Horlicks', 20, 'https://via.placeholder.com/200')">Horlicks</div>
+<div class="item" onclick="showItem('Chocolate', 25, 'https://via.placeholder.com/200')">Chocolate</div>
+<div class="item" onclick="showItem('Butter', 20, 'https://via.placeholder.com/200')">Butter</div>
+<div class="item" onclick="showItem('Pista', 25, 'https://via.placeholder.com/200')">Pista</div>
+<div class="item" onclick="showItem('Oats ', 20, 'https://via.placeholder.com/200')">Oats</div>
+<div class="item" onclick="showItem('Salt', 20, 'https://via.placeholder.com/200')">Salt</div>
+<div class="item" onclick="showItem('Badam', 20, 'https://via.placeholder.com/200')">Badam</div>
+<div class="item" onclick="showItem('Ragi', 20, 'https://via.placeholder.com/200')">Ragi</div>
+</div>
+
+<!-- PASTRIES -->
+<div class="category">
+<h2>Pastries</h2>
+
+<div class="item" onclick="showItem('Brownie', 60, 'https://via.placeholder.com/200')">Brownie</div>
+<div class="item" onclick="showItem('Choco Lava', 70, 'https://via.placeholder.com/200')">Choco Lava</div>
+<div class="item" onclick="showItem('Cashew pudding ', 50, 'https://via.placeholder.com/200')">Cashew pudding</div>
+<div class="item" onclick="showItem('Ghee pudding', 60, 'https://via.placeholder.com/200')">Ghee pudding</div>
+<div class="item" onclick="showItem('Carrot', 60, 'https://via.placeholder.com/200')">Carrot</div>
+<div class="item" onclick="showItem('Banana', 60, 'https://via.placeholder.com/200')">Banana</div>
+<div class="item" onclick="showItem('Choco Roll', 60, 'https://via.placeholder.com/200')">Choco Roll</div>
+<div class="item" onclick="showItem('Vennila Roll', 60, 'https://via.placeholder.com/200')">Vennila Roll</div>
+<div class="item" onclick="showItem('Jam Bun', 60, 'https://via.placeholder.com/200')">Jam Bun</div>
+<div class="item" onclick="showItem('Cream Bun', 60, 'https://via.placeholder.com/200')">Cream Bun</div>
+<div class="item" onclick="showItem('Tea Cake', 60, 'https://via.placeholder.com/200')">Tea Cake</div>
+<div class="item" onclick="showItem('Honey Cake', 60, 'https://via.placeholder.com/200')">Honey Cake</div>
+<div class="item" onclick="showItem('Apple cake', 60, 'https://via.placeholder.com/200')">Apple cake</div>
+
+</div>
+
+<!-- Chips-->
+<div class="category">
+<h2>Chips</h2>
+
+<div class="item" onclick="showItem('Onion Chips', 60, 'https://via.placeholder.com/200')">Onion Chips</div>
+<div class="item" onclick="showItem('Ring Chips', 70, 'https://via.placeholder.com/200')">Ring Chips</div>
+<div class="item" onclick="showItem('Triangle Chips', 50, 'https://via.placeholder.com/200')">Triangle Chips</div>
+<div class="item" onclick="showItem('Red Lays', 60, 'https://via.placeholder.com/200')">Red Lays</div>
+<div class="item" onclick="showItem('Green Lays', 60, 'https://via.placeholder.com/200')">Green Lays</div>
+<div class="item" onclick="showItem('Blue Lays', 60, 'https://via.placeholder.com/200')">Blue Lays</div>
+<div class="item" onclick="showItem('Kurkure-Light Green', 60, 'https://via.placeholder.com/200')">Kurkure-Light Green</div>
+<div class="item" onclick="showItem('Kurkure-Dark Green', 60, 'https://via.placeholder.com/200')">Kurkure-Dark Green</div>
+<div class="item" onclick="showItem('Kurkure-Puff Corn', 60, 'https://via.placeholder.com/200')">Kurkure-Puff Corn</div>
+<div class="item" onclick="showItem('Kurkure-Orange', 60, 'https://via.placeholder.com/200')">Kurkure-Orange</div>
+<div class="item" onclick="showItem('Kurkure-Red', 60, 'https://via.placeholder.com/200')">Kurkure-Red</div>
+
+</div>
+
+<!-- Biscuits-->
+<div class="category">
+<h2>Biscuits</h2>
+
+<div class="item" onclick="showItem('Bourbon', 60, 'https://via.placeholder.com/200')">Bourbon</div>
+<div class="item" onclick="showItem('Hide & Seek', 70, 'https://via.placeholder.com/200')">Hide & Seek</div>
+<div class="item" onclick="showItem('Happy Happy', 50, 'https://via.placeholder.com/200')">Happy Happy</div>
+<div class="item" onclick="showItem('Oreo', 60, 'https://via.placeholder.com/200')">Oreo</div>
+<div class="item" onclick="showItem('Milk Bikes Cream', 60, 'https://via.placeholder.com/200')">Milk Bikes Cream</div>
+<div class="item" onclick="showItem('Good Day', 60, 'https://via.placeholder.com/200')">Good Day</div>
+<div class="item" onclick="showItem('Jim Jam', 60, 'https://via.placeholder.com/200')">Jim Jam</div>
+
+</div>
+
+
+
+
+<!-- MILK SHAKES -->
+<div class="category">
+<h2>Milk Shakes (Cavins)</h2>
+
+<div class="item" onclick="showItem('Cavins Chocolate Milkshake', 40, 'https://via.placeholder.com/200')">Chocolate</div>
+<div class="item" onclick="showItem('Cavins Vanilla Milkshake', 40, 'https://via.placeholder.com/200')">Vanilla</div>
+<div class="item" onclick="showItem('Cavins Strawberry Milkshake', 40, 'https://via.placeholder.com/200')">Strawberry</div>
+<div class="item" onclick="showItem('Cavins Butterscotch Milkshake', 45, 'https://via.placeholder.com/200')">Butterscotch</div>
+<div class="item" onclick="showItem('Cavins Cold Coffee', 50, 'https://via.placeholder.com/200')">Cold Coffee</div>
+<div class="item" onclick="showItem('Cavins Belgium Chocolate', 55, 'https://via.placeholder.com/200')">Belgium Chocolate</div>
+
+</div>
+
+<!-- CARBONATED DRINKS -->
+<div class="category">
+<h2>Carbonated Drinks</h2>
+<div class="item" onclick="showItem('Blueberry Soda', 30, 'https://via.placeholder.com/200')">Blue berry</div>
+<div class="item" onclick="showItem('Lemon Soda', 25, 'https://via.placeholder.com/200')">Lemon</div>
+<div class="item" onclick="showItem('Panner Soda', 30, 'https://via.placeholder.com/200')">Panner</div>
+<div class="item" onclick="showItem('Orange Soda', 30, 'https://via.placeholder.com/200')">Orange</div>
+</div>
+
+<!-- SOFT DRINKS -->
+<div class="category">
+<h2>Soft Drinks</h2>
+<div class="item" onclick="showItem('Coke', 40, 'https://via.placeholder.com/200')">Coke</div>
+<div class="item" onclick="showItem('Diet Coke', 40, 'https://via.placeholder.com/200')">Diet Coke</div>
+<div class="item" onclick="showItem('Thums Up', 40, 'https://via.placeholder.com/200')">Thums Up</div>
+<div class="item" onclick="showItem('Pepsi', 40, 'https://via.placeholder.com/200')">Pepsi</div>
+<div class="item" onclick="showItem('Pepsi Zero Sugar', 45, 'https://via.placeholder.com/200')">Pepsi Zero</div>
+<div class="item" onclick="showItem('Sprite', 40, 'https://via.placeholder.com/200')">Sprite</div>
+<div class="item" onclick="showItem('Fanta', 40, 'https://via.placeholder.com/200')">Fanta</div>
+<div class="item" onclick="showItem('Predator Energy Drink', 60, 'https://via.placeholder.com/200')">Predator</div>
+<div class="item" onclick="showItem('Monster Energy Drink', 120, 'https://via.placeholder.com/200')">Monster</div>
+<div class="item" onclick="showItem('Mountain Dew', 40, 'https://via.placeholder.com/200')">Mountain Dew</div>
+<div class="item" onclick="showItem('Campa Orange', 35, 'https://via.placeholder.com/200')">Campa Orange</div>
+<div class="item" onclick="showItem('Campa Cola', 35, 'https://via.placeholder.com/200')">Campa Coke</div>
+<div class="item" onclick="showItem('Mirinda', 40, 'https://via.placeholder.com/200')">Mirinda</div>
+<div class="item" onclick="showItem('Nimbooz', 30, 'https://via.placeholder.com/200')">Nimbooz</div>
+<div class="item" onclick="showItem('Limca', 40, 'https://via.placeholder.com/200')">Limca</div>
+</div>
+
+<!-- COOL DRINKS -->
+<div class="category">
+<h2>Cool Drinks</h2>
+<div class="item" onclick="showItem('Maaza', 40, 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXcOKgafIEAf1CErkCM79DcWdg3w10AKNYcA&s')">Maaza</div>
+<div class="item" onclick="showItem('Apple Drink', 40, 'https://via.placeholder.com/200')">Apple</div>
+<div class="item" onclick="showItem('Tropicana Litchi', 45, 'https://via.placeholder.com/200')">Tropicana Litchi</div>
+<div class="item" onclick="showItem('Tropicana Apple', 45, 'https://via.placeholder.com/200')">Tropicana Apple</div>
+<div class="item" onclick="showItem('Badam Milk', 50, 'https://via.placeholder.com/200')">Badam Milk</div>
+<div class="item" onclick="showItem('Rose Milk', 40, 'https://via.placeholder.com/200')">Rose Milk</div>
+<div class="item" onclick="showItem('Pista Milk', 50, 'https://via.placeholder.com/200')">Pista</div>
+<div class="item" onclick="showItem('Pulpy Orange', 40, 'https://via.placeholder.com/200')">Pulpy Orange</div>
+<div class="item" onclick="showItem('Slice Mango Drink', 40, 'https://via.placeholder.com/200')">Slice</div>
+<div class="item" onclick="showItem('Tropicana Mixed Fruit', 45, 'https://via.placeholder.com/200')">Mixed Fruit</div>
+</div>
+
+
+<!-- CHOCOLATES -->
+<div class="category">
+<h2>Chocolates</h2>
+
+<h3>Dairy Milk</h3>
+<div class="item" onclick="showItem('Dairy Milk ₹10', 10, 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUSbc78PS10OuD5fb3NxahKWSaMt0Nefxx5Q&s')">₹10</div>
+<div class="item" onclick="showItem('Dairy Milk ₹20', 20, 'https://via.placeholder.com/200')">₹20</div>
+<div class="item" onclick="showItem('Dairy Milk ₹40', 40, 'https://via.placeholder.com/200')">₹40</div>
+<div class="item" onclick="showItem('Dairy Milk Crackles', 50, 'https://via.placeholder.com/200')">Crackles</div>
+<div class="item" onclick="showItem('Dairy Milk Fruits & Nuts', 60, 'https://via.placeholder.com/200')">Fruits & Nuts</div>
+<div class="item" onclick="showItem('Dairy Milk Silk', 80, 'https://via.placeholder.com/200')">Silk</div>
+<div class="item" onclick="showItem('Dairy Milk Roast Almond', 70, 'https://via.placeholder.com/200')">Roasted Almond</div>
+<div class="item" onclick="showItem('Dairy Milk Bubbly', 70, 'https://via.placeholder.com/200')">Bubbly</div>
+<div class="item" onclick="showItem('Dairy Milk Oreo', 70, 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUHqmih21hnl4TWLArrMrE6Ie9FrZm-qOVaw&s')">Oreo Silk</div>
+<div class="item" onclick="showItem('Dessert Brownie Chocolate', 80, 'https://via.placeholder.com/200')">Dessert Brownie</div>
+<div class="item" onclick="showItem('Dairy Milk Ganache', 90, 'https://via.placeholder.com/200')">Ganache</div>
+
+<h3>Other Chocolates</h3>
+<div class="item" onclick="showItem('5 Star', 20, 'https://via.placeholder.com/200')">5 Star</div>
+<div class="item" onclick="showItem('5 Star Oreo', 25, 'https://via.placeholder.com/200')">5 Star Oreo</div>
+<div class="item" onclick="showItem('5 Star 3D', 30, 'https://via.placeholder.com/200')">5 Star 3D</div>
+<div class="item" onclick="showItem('Fuse', 30, 'https://via.placeholder.com/200')">Fuse</div>
+<div class="item" onclick="showItem('Perk', 10, 'https://via.placeholder.com/200')">Perk</div>
+<div class="item" onclick="showItem('Gems', 10, 'https://via.placeholder.com/200')">Gems</div>
+
+<h3>Premium Chocolates</h3>
+<div class="item" onclick="showItem('Bournville Rum & Raisin', 100, 'https://via.placeholder.com/200')">Bournville Rum</div>
+<div class="item" onclick="showItem('Bournville Cranberry', 100, 'https://via.placeholder.com/200')">Bournville Cranberry</div>
+<div class="item" onclick="showItem('Snickers', 50, 'https://via.placeholder.com/200')">Snickers</div>
+<div class="item" onclick="showItem('KitKat', 20, 'https://via.placeholder.com/200')">KitKat</div>
+<div class="item" onclick="showItem('Kinder Joy', 50, 'https://via.placeholder.com/200')">Kinder Joy</div>
+<div class="item" onclick="showItem('Milky Bar', 20, 'https://via.placeholder.com/200')">Milky Bar</div>
+<div class="item" onclick="showItem('Munch', 10, 'https://via.placeholder.com/200')">Munch</div>
+
+</div>
+
+<!-- CAKES -->
+<div class="category">
+<h2>Cakes (All prices for 1/2 kg)</h2>
+
+<h3>Butter Cream</h3>
+<div class="item" onclick="showItem('Vanilla Cake (1/2 kg)', 350, 'https://via.placeholder.com/200')">Vanilla</div>
+<div class="item" onclick="showItem('Strawberry Cake (1/2 kg)', 350, 'https://via.placeholder.com/200')">Strawberry</div>
+<div class="item" onclick="showItem('Chocolate Cake (1/2 kg)', 350, 'https://via.placeholder.com/200')">Chocolate</div>
+<div class="item" onclick="showItem('Butterscotch Cake (1/2 kg)', 350, 'https://via.placeholder.com/200')">Butterscotch</div>
+<div class="item" onclick="showItem('Pista Cake (1/2 kg)', 350, 'https://via.placeholder.com/200')">Pista</div>
+<div class="item" onclick="showItem('Mango Cake (1/2 kg)', 350, 'https://via.placeholder.com/200')">Mango</div>
+<div class="item" onclick="showItem('Pineapple Cake (1/2 kg)', 350, 'https://via.placeholder.com/200')">Pineapple</div>
+
+<h3>Fresh Cream</h3>
+<div class="item" onclick="showItem('Black Forest Cake (1/2 kg)', 500, 'https://via.placeholder.com/200')">Black Forest</div>
+<div class="item" onclick="showItem('White Forest Cake (1/2 kg)', 550, 'https://via.placeholder.com/200')">White Forest</div>
+<div class="item" onclick="showItem('Red Velvet Cake (1/2 kg)', 630, 'https://via.placeholder.com/200')">Red Velvet</div>
+<div class="item" onclick="showItem('Choco Truffle Cake (1/2 kg)', 650, 'https://via.placeholder.com/200')">Choco Truffle</div>
+<div class="item" onclick="showItem('Rainbow Cake (1 kg)', 1200, 'https://via.placeholder.com/200')">Rainbow</div>
+<div class="item" onclick="showItem('Kulfi Cake (1/2 kg)', 650, 'https://via.placeholder.com/200')">Kulfi</div>
+<div class="item" onclick="showItem('Blueberry Cake (1/2 kg)', 580, 'https://via.placeholder.com/200')">Blueberry</div>
+<div class="item" onclick="showItem('Strawberry Cake (1/2 kg)', 580, 'https://via.placeholder.com/200')">Strawberry</div>
+<div class="item" onclick="showItem('Almond Honey Cake (1/2 kg)', 630, 'https://via.placeholder.com/200')">Almond Honey</div>
+<div class="item" onclick="showItem('Choco Honey Cake (1/2 kg)', 650, 'https://via.placeholder.com/200')">Choco Honey</div>
+
+</div>
+
+<!-- POPUP -->
+<div id="popup" class="popup">
+    <h3 id="itemName"></h3>
+    <img id="img">
+    <p id="itemPrice"></p>
+    <button onclick="closePopup()">Close</button>
+</div>
+
+</body>
+</html>

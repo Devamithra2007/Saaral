@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Bulk Order</title>
+<style>
+body {
+    background-color: #f5af0c;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+input {
+    padding: 10px;
+    margin: 10px 0;
+    width: 300px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+button {
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.remove-btn {
+    background: rgba(165, 42, 42, 0.7);
+    color: white;
+    border: none;
+    padding: 8px 12px;
+}
+
+.remove-btn:hover {
+    background: rgba(165, 42, 42, 0.9);
+}
+
+button.add-btn, .pay-btn {
+    background-color: rgba(165, 42, 42, 0.7);
+    color: white;
+    padding: 10px 20px;
+    margin-top: 10px;
+}
+
+button.add-btn:hover, .pay-btn:hover {
+    background-color: rgba(165, 42, 42, 0.9);
+}
+
+.order-row {
+    margin: 10px 0;
+    position: relative;
+}
+
+h1, h2 {
+    color: #8b0000;
+}
+
+/* DROPDOWN BELOW INPUT */
+.menu, .submenu {
+    position: absolute;
+    width: 300px;
+    background: white;
+    border: 2px solid black;
+    display: none;
+    z-index: 10;
+}
+
+.menu div, .submenu div {
+    padding: 10px;
+    border-bottom: 1px solid black;
+    cursor: pointer;
+}
+
+.menu div:hover {
+    background: #f5af0c;
+}
+
+.submenu div:hover {
+    background: #ffe08a;
+}
+</style>
+
+<script>
+let data = {
+  puff: ["Chicken", "Paneer", "Egg", "Mushroom", "Veg", "Samosa"],
+  roll: ["Egg", "Veg", "Chicken"],
+  cookies: ["Boost", "Horlicks", "Oats", "Chocolate","Butter","Pista","Salt","Badam","Ragi"],
+  Pastries:["Brownie","Choco Lava","Cashew Pudding","Ghee pudding","Carrot","Banana","Choco Roll","Vennila Roll","Jam Bun","Cream Bun","Tea Cake","Honey Cake","Apple Cake"],
+  Chips: ["Onion Rings","Ring Chips","Triangle","Lays - Red","Lays - Green","Lays - Blue","Kurkure - Light Green","Kurkure - Dark Green","Kurkure - Puff Corn","Kurkure - Orange","Kurkure - Red"],
+  Biscuits: ["Bourbon","Hide & Seek","Happy Happy","Oreo","Milk Bikis Cream","Good Day","Jim Jam"],
+  Milkshake: ["Chocolate","Vanilla","Strawberry","Butterscotch","Cold Coffee","Belgium Chocolate"],
+  Soda: ["Blue Berry","Lemon","Paneer","Orange"],
+  SoftDrinks: ["Coke","Diet Coke","Thums Up","Pepsi","Pepsi Zero Sugar","Sprite","Fanta","Predator","Monster","Mountain Dew","Campa Orange","Campa Cola","Mirinda","Nimbooz","Limca"],
+  CoolDrinks: ["Maaza","Apple","Tropicana Litchi","Tropicana Apple","Badam Milk","Rose Milk","Pista","Pulpy Orange","Slice","Tropicana Mixed Fruit"],
+  Chocolate: ["Dairy Milk ₹10","Dairy Milk ₹20","Dairy Milk ₹40","Crackles","Fruits & Nuts","Crispello","Fuse","5 Star","5 Star Oreo","5 Star 3D","Snickers","Dairy Milk Roasted Almonds","Dairy Milk Mousse","Dairy Milk Bubbly","Dairy Milk Melt My Heart","Dairy Milk Oreo","Dairy Milk Dessert Brownie","Dairy Milk Silk Fruits & Nuts","Dairy Milk Silk Ganache","Bournville Rum & Raisin","Bournville Cranberry","KitKat","Kinder Joy","Milky Bar","Munch","Perk","Gems"],
+  
+};
+
+function addItem(){
+    let div = document.createElement("div");
+    div.className = "order-row";
+
+    div.innerHTML = `
+        <input type="text" name="itemName[]" placeholder="Select Item" readonly onclick="openMenu(this)">
+        <input type="number" name="itemCount[]" min="1" placeholder="Count" required>
+        <button class="remove-btn" type="button" onclick="removeItem(this)">Remove</button>
+
+        <div class="menu">
+            <div onclick="showSubmenu(event, this, 'puff')">Puff</div>
+            <div onclick="showSubmenu(event, this, 'roll')">Roll</div>
+            <div onclick="showSubmenu(event, this, 'cookies')">Cookies</div>
+            <div onclick="showSubmenu(event, this, 'Pastries')">Pastries</div>
+            <div onclick="showSubmenu(event, this, 'Chips')">Chips</div>
+            <div onclick="showSubmenu(event, this, 'Biscuits')">Biscuits</div>
+            <div onclick="showSubmenu(event, this, 'Soda')">Soda</div>
+            <div onclick="showSubmenu(event, this, 'SoftDrinks')">SoftDrinks</div>
+            <div onclick="showSubmenu(event, this, 'CoolDrinks')">CoolDrinks</div>
+            <div onclick="showSubmenu(event, this, 'Chocolate')">Chocolate</div>
+            
+        </div>
+
+        <div class="submenu"></div>
+    `;
+
+    document.getElementById("items").appendChild(div);
+}
+
+function removeItem(button){
+    button.parentElement.remove();
+}
+
+function openMenu(input){
+    closeAll();
+    let row = input.parentElement;
+    let menu = row.querySelector(".menu");
+
+    menu.style.display = "block";
+    menu.style.left = input.offsetLeft + "px";
+    menu.style.top = (input.offsetTop + input.offsetHeight) + "px";
+}
+
+function showSubmenu(event, element, type){
+    let row = element.parentElement.parentElement;
+    let submenu = row.querySelector(".submenu");
+    let input = row.querySelector("input[name='itemName[]']");
+
+    submenu.innerHTML = "";
+
+    data[type].forEach(item => {
+        let div = document.createElement("div");
+        div.innerText = item;
+
+        div.onclick = function(){
+            input.value = item;
+            closeAll();
+        };
+
+        submenu.appendChild(div);
+    });
+
+    submenu.style.display = "block";
+    submenu.style.left = input.offsetLeft + "px";
+    submenu.style.top = (input.offsetTop + input.offsetHeight) + "px";
+}
+
+function closeAll(){
+    document.querySelectorAll(".menu").forEach(m => m.style.display = "none");
+    document.querySelectorAll(".submenu").forEach(s => s.style.display = "none");
+}
+
+document.addEventListener("click", function(e){
+    if(!e.target.closest(".order-row")){
+        closeAll();
+    }
+});
+
+function confirmAndSubmit(event){
+    event.preventDefault();
+    
+    const rows = document.querySelectorAll(".order-row");
+    let orderList = [];
+    let totalCount = 0;
+
+    rows.forEach(row => {
+        const item = row.querySelector("input[name='itemName[]']").value.trim();
+        const count = parseInt(row.querySelector("input[name='itemCount[]']").value);
+
+        if(item && !isNaN(count) && count > 0){
+            orderList.push(`${item} x ${count}`);
+            totalCount += count;
+        }
+    });
+
+    const phone = document.getElementById("phone")?.value || "";
+
+    if(orderList.length === 0){
+        alert("Please add at least one item!");
+        return;
+    }
+
+    const confirmMsg = `Your Bulk Order:\n
+Items:\n${orderList.join("\n")}
+Total Items: ${totalCount}\n\nProceed to Pay?`;
+
+    if(confirm(confirmMsg)){
+        document.getElementById("bulkForm").submit();
+    }
+}
+</script>
+</head>
+
+<body>
+
+<h1 style="font-size:80px">Bulk Order</h1>
+
+<form id="bulkForm" action="payment.html" method="get" onsubmit="confirmAndSubmit(event)">
+    <div id="items">
+        <div class="order-row">
+            <input type="text" name="itemName[]" placeholder="Select Item" readonly onclick="openMenu(this)">
+            <input type="number" name="itemCount[]" min="1" placeholder="Count" required>
+            <button class="remove-btn" type="button" onclick="removeItem(this)">Remove</button>
+
+            <div class="menu">
+                <div onclick="showSubmenu(event, this, 'puff')">Puff</div>
+                <div onclick="showSubmenu(event, this, 'roll')">Roll</div>
+                <div onclick="showSubmenu(event, this, 'cookies')">Cookies</div>
+            <div onclick="showSubmenu(event, this, 'Pastries')">Pastries</div>
+            <div onclick="showSubmenu(event, this, 'Chips')">Chips</div>
+            <div onclick="showSubmenu(event, this, 'Biscuits')">Biscuits</div>
+            <div onclick="showSubmenu(event, this, 'Soda')">Soda</div>
+            <div onclick="showSubmenu(event, this, 'SoftDrinks')">SoftDrinks</div>
+            <div onclick="showSubmenu(event, this, 'CoolDrinks')">CoolDrinks</div>
+            <div onclick="showSubmenu(event, this, 'Chocolate')">Chocolate</div>
+            
+            </div>
+
+            <div class="submenu"></div>
+        </div>
+    </div>
+
+    <button class="add-btn" type="button" onclick="addItem()">+ Add More Items</button>
+
+    <br>
+    <button class="pay-btn" type="submit">Proceed to Pay</button>
+
+</form>
+
+</body>
+</html>

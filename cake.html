@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cake Order</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background-color: #f5af0c;
+            padding: 20px;
+        }
+        input, textarea, select, button {
+            margin: 10px;
+            padding: 10px;
+            width: 250px;
+            font-size: 16px;
+        }
+        button {
+            background-color: rgba(165, 42, 42, 0.7);
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: rgba(165, 42, 42, 0.9);
+        }
+        h2,h1 {
+            color: #8b0000;
+        }
+    </style>
+</head>
+<body>
+
+<h1 style="font-size:80px">Cake Order</h1>
+
+<form id="cakeForm" action="payment.html" >
+    
+    <h2>Cake Type</h2>
+    <select name="cakeType" required>
+        <option value="" disabled selected>Select a cake</option>
+        <option>Vanilla</option>
+        <option>Strawberry</option>
+        <option>Chocolate</option>
+        <option>Butterscotch</option>
+        <option>Pista</option>
+        <option>Mango</option>
+        <option>Pineapple</option>
+        <option>Black Forest</option>
+        <option>White Forest</option>
+        <option>Red Velvet</option>
+        <option>Choco Truffle</option>
+        <option>Rainbow 1kg</option>
+        <option>Kulfi</option>
+        <option>Blue Berry</option>
+        <option>Almond Honey</option>
+        <option>Choco Honey</option>
+    </select>
+    
+    <h2>Weight (kg)</h2>
+    <input type="number" name="cakeWeight" placeholder="Enter weight in kg" min="0.5" step="0.5" required>
+    
+    <h2>Message on Cake</h2>
+    <textarea name="message" placeholder="Enter message on cake" rows="4"></textarea>
+    
+    <br><br>
+<button type="submit">Proceed to Pay</button>
+</form>
+
+<script>
+document.getElementById('cakeForm').addEventListener('submit', function(event) {
+    event.preventDefault(); 
+    
+    const cakeType = this.cakeType.value;
+    const weight = this.cakeWeight.value;
+    const message = this.message.value || 'No message';
+    
+    const confirmMsg = `Your order details:\n
+Cake: ${cakeType}\n
+Weight: ${weight} kg\n
+Message: ${message}\n\nProceed to Pay?`;
+    
+    if(confirm(confirmMsg)) {
+        this.submit();
+    }
+});
+</script>
+
+</body>
+</html>
